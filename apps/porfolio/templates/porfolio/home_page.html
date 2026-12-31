@@ -5,13 +5,17 @@
     <link rel="stylesheet" href="{% static 'css/sections/about.css' %}">
     <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
     <link rel="stylesheet" href="{% static 'css/sections/projects.css' %}">
-    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/focus.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/testimonials.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/faq.css' %}">
 {% endblock %}
 {% block content %}
     <div data-home-stack>
         {% include "porfolio/sections/hero.html" %}
         {% include "porfolio/sections/projects.html" %}
+        {% include "porfolio/sections/focus.html" %}
+        {% include "porfolio/sections/testimonials.html" %}
         {% include "porfolio/sections/about.html" %}
-        {% include "porfolio/sections/feature.html" %}
+        {% include "porfolio/sections/faq.html" %}
     </div>
 {% endblock content %}

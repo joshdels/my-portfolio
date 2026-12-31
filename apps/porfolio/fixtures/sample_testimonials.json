@@ -1,0 +1,26 @@
+[
+  {
+    "model": "porfolio.testimonial",
+    "pk": 1,
+    "fields": {
+      "quote": "Replace this with a real quote from a client or teammate. Keep it specific: what you delivered, and the result they got.",
+      "author": "Add a client or colleague name",
+      "role": "Their role",
+      "company": "Their company or team",
+      "featured": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "porfolio.testimonial",
+    "pk": 2,
+    "fields": {
+      "quote": "A second real quote goes here. One or two sentences is plenty. Ask a supervisor, client, or collaborator you have worked with.",
+      "author": "Add another name",
+      "role": "Their role",
+      "company": "Their company or team",
+      "featured": true,
+      "order": 2
+    }
+  }
+]

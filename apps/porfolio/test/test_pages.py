@@ -2,6 +2,11 @@ from django.test import RequestFactory, TestCase
 from wagtail.models import Site
 
 from apps.porfolio.models import HomePage, Project, ProjectsIndexPage, ProjectType
+from apps.porfolio.models.projects import (
+    ProjectProjectType,
+    ProjectTool,
+    Tool,
+)
 
 
 class HomePageTests(TestCase):
@@ -87,3 +92,41 @@ class ProjectsIndexPageTests(TestCase):
             context["active_type"],
             str(project_type.pk),
         )
+
+    def test_index_context_prefetches_card_relations(self):
+        """The project cards must not issue per-project queries (no N+1).
+
+        After the index queryset is evaluated, touching every relation the
+        card template reads (types, tools, images) for every project must add
+        zero further queries, regardless of how many projects exist.
+        """
+        project_type = ProjectType.objects.create(name="Cartography")
+        tool = Tool.objects.create(name="QGIS")
+
+        for index in range(4):
+            project = Project(
+                title=f"Project {index}",
+                description="Test project",
+                selected=False,
+            )
+            self.index_page.add_child(instance=project)
+            project.save_revision().publish()
+            ProjectProjectType.objects.create(
+                project=project, project_type=project_type
+            )
+            ProjectTool.objects.create(project=project, tool=tool)
+
+        request = RequestFactory().get("/projects/")
+        context = self.index_page.get_context(request)
+
+        # Evaluate the queryset (runs the base query plus its prefetches).
+        projects = list(context["projects"])
+        self.assertEqual(len(projects), 4)
+
+        with self.assertNumQueries(0):
+            for project in projects:
+                for item in project.project_type_items.all():
+                    _ = item.project_type.name
+                for item in project.tool_items.all():
+                    _ = item.tool.name
+                list(project.project_images.all())

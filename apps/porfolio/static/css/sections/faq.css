@@ -1,0 +1,165 @@
+#faq {
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  /* Full-height layout filling the container width: heading + "ask a question"
+     card on the left, the questions taking the remaining space on the right,
+     centred vertically in the viewport. */
+  min-height: calc(100svh - 5rem);
+  display: grid;
+  grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
+  grid-template-areas:
+    "header list"
+    "cta    list";
+  /* Row 1 hugs the heading; row 2 takes the slack so the "ask a question" card
+     sits directly under the heading instead of being pushed down by the tall
+     questions list that spans both rows. */
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  gap: 1.5rem clamp(3rem, 6vw, 6rem);
+}
+
+.faq-header {
+  grid-area: header;
+  margin: 0;
+}
+
+.faq-header h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+}
+
+.faq-header p {
+  max-width: 30ch;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-dark);
+}
+
+/* Left-column prompt: fills the space beside the questions and points readers
+   to contact. Copy reuses facts already stated elsewhere on the site. */
+.faq-cta {
+  grid-area: cta;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.faq-cta > p {
+  margin: 0;
+  font: 500 1.05rem/1.4 var(--font-heading);
+  color: var(--color-green-dark);
+}
+
+.faq-list {
+  grid-area: list;
+  width: 100%;
+}
+
+.faq-item {
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item summary {
+  position: relative;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  list-style: none;
+  font: 500 clamp(1.2rem, 1.8vw, 1.5rem)/1.4 var(--font-heading);
+  color: var(--color-green-dark);
+  transition: color 0.2s ease;
+}
+
+.faq-item summary:hover {
+  color: var(--color-green);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus/minus marker drawn as two bars so it morphs smoothly: the vertical bar
+   rotates flat to become a minus when the item opens. */
+.faq-item summary::before,
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  right: 0.2rem;
+  top: 0.8em;
+  width: 1.1rem;
+  height: 2px;
+  background: var(--color-green);
+  transition: transform 0.25s ease;
+}
+
+.faq-item summary::after {
+  transform: rotate(90deg);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid var(--color-green-dark);
+  outline-offset: 4px;
+}
+
+.faq-item p {
+  margin: 0.95rem 0 0;
+  max-width: 70ch;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-text-muted-dark);
+}
+
+/* Reveal the answer as the item opens. */
+.faq-item[open] p {
+  animation: faq-reveal 0.28s ease;
+}
+
+@keyframes faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  #faq {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "list"
+      "cta";
+    grid-template-rows: none;
+    align-content: start;
+    gap: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::before,
+  .faq-item summary::after {
+    transition: none;
+  }
+
+  .faq-item[open] p {
+    animation: none;
+  }
+}

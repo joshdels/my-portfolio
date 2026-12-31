@@ -57,7 +57,7 @@ class PortfolioSEOTests(TestCase):
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
         self.assertEqual(schema["@graph"][0]["name"], "Joshua De Leon")
         self.assertEqual(schema["@graph"][0]["jobTitle"], "GIS Practitioner")
-        self.assertEqual(schema["@graph"][0]["homeLocation"]["name"], "Davao, Philippines")
+        self.assertEqual(schema["@graph"][0]["homeLocation"]["name"], "Tagum City, Philippines")
         self.assertIn("WebGIS", schema["@graph"][0]["knowsAbout"])
         self.assertEqual(schema["@graph"][1]["inLanguage"], "en")
         self.assertEqual(schema["@graph"][2]["inLanguage"], "en")

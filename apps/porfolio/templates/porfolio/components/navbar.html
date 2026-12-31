@@ -4,10 +4,18 @@
         <a class="title"
            href="{{ seo.home }}"
            aria-label="Joshdels — Joshua De Leon, home">Joshdels</a>
-        <div class="nav-links">
+        <button class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Open menu"
+                data-nav-toggle>
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="primary-nav" data-nav-links>
             <a href="{{ seo.home }}#about" data-section="about">About</a>
             {% if seo.projects_url %}<a href="{{ seo.projects_url }}" data-section="projects">Projects</a>{% endif %}
-            <a href="{% url 'services:index' %}"{% if seo.is_services %} aria-current="page"{% endif %}>Experience</a>
+            <a href="{% url 'services:index' %}"{% if seo.is_services %} aria-current="page"{% endif %}>Services</a>
             <a class="btn btn-outline-round" href="{% url 'contact' %}">Contact</a>
         </div>
     </nav>

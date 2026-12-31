@@ -1,0 +1,76 @@
+{% load static %}
+<section id="focus"
+         data-nav-theme="soft"
+         class="container container-section"
+         aria-labelledby="focus-heading">
+    <div class="focus-header" data-reveal>
+        <h2 id="focus-heading">What I do</h2>
+        <p>Four ways I help teams get more out of their spatial data.</p>
+    </div>
+    <div class="focus-grid" data-reveal-grid>
+        <article class="focus-card">
+            <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="7.5" ry="3" />
+                    <path d="M4.5 5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5" />
+                    <path d="M4.5 11v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
+                </svg>
+            </span>
+            <h3>Large GIS operation data</h3>
+            <p>
+                Keeping very large map and parcel datasets organised, quick to
+                search, and easy for a team to use.
+            </p>
+        </article>
+        <article class="focus-card">
+            <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="0.6" />
+                    <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+                </svg>
+            </span>
+            <h3>GeoAI</h3>
+            <p>
+                Machine learning on satellite and drone imagery for land
+                classification, object and change detection, and turning raw data
+                into clean map layers.
+            </p>
+        </article>
+        <article class="focus-card">
+            <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="5" cy="6" rx="2.8" ry="1.1" />
+                    <ellipse cx="19" cy="6" rx="2.8" ry="1.1" />
+                    <ellipse cx="5" cy="18" rx="2.8" ry="1.1" />
+                    <ellipse cx="19" cy="18" rx="2.8" ry="1.1" />
+                    <path d="M6.6 7 9.6 10M17.4 7 14.4 10M6.6 17 9.6 14M17.4 17 14.4 14" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+                    <circle cx="12" cy="12" r="1.1" />
+                </svg>
+            </span>
+            <h3>Drones &amp; photogrammetry</h3>
+            <p>
+                Turning drone photos into maps, 3D ground models, and
+                measurements a team can work from.
+            </p>
+        </article>
+        <article class="focus-card">
+            <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 21 7.5 12 12 3 7.5 12 3Z" />
+                    <path d="M3 12l9 4.5L21 12" />
+                    <path d="M3 16.5 12 21l9-4.5" />
+                </svg>
+            </span>
+            <h3>Custom WebGIS operations &amp; engineering</h3>
+            <p>
+                Bringing CAD, BIM, and GIS together into one web tool a team can
+                open in the browser.
+            </p>
+        </article>
+    </div>
+    <div class="focus-cta" data-reveal>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Start a project</a>
+    </div>
+</section>

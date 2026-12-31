@@ -6,14 +6,14 @@
 {% block content %}
     <section class="contact">
         <div class="container">
-            <div class="contact-header">
-                <p class="eyebrow">CONTACT</p>
+            <div class="contact-header" data-reveal>
+                <p class="hero-clock" data-hero-clock hidden></p>
                 <h1>Let's talk about GIS work.</h1>
                 <p>
                     If you're building a remote GIS or geospatial development
                     team, need help with a well-defined mapping or data task, or
                     want to discuss one of my projects, send me a message. I'm
-                    based in Davao, Philippines (UTC+8) and available for
+                    based in Tagum City, Philippines (UTC+8) and available for
                     international remote collaboration.
                 </p>
             </div>
@@ -58,19 +58,62 @@
                     {% endif %}
                 </div>
                 {% if turnstile_enabled %}
-                    <div class="form-group">
+                    <div class="form-group turnstile-group">
                         <div class="cf-turnstile"
                              data-sitekey="{{ turnstile_site_key }}"
-                             data-theme="auto"></div>
+                             data-theme="light"
+                             data-callback="onTurnstileSuccess"
+                             data-error-callback="onTurnstileError"
+                             data-expired-callback="onTurnstileExpired"
+                             data-timeout-callback="onTurnstileExpired"></div>
+                        <p class="turnstile-status" data-turnstile-status role="status" aria-live="polite"></p>
                     </div>
                 {% endif %}
-                <button type="submit" class="btn btn-primary">Send Message</button>
+                <button type="submit" class="btn btn-primary" data-contact-submit>Send Message</button>
             </form>
         </div>
     </section>
 {% endblock content %}
 {% block scripts %}
     {% if turnstile_enabled %}
+        <script>
+      // Keep the send button locked until the security check is solved, and
+      // surface a retry message if it errors or expires. A fallback timer
+      // unlocks the button if the widget never loads (blocked network, etc.),
+      // so the server-side check stays the real gate and nobody gets trapped.
+      (function () {
+        var form = document.querySelector(".contact-form");
+        if (!form) return;
+        var submit = form.querySelector("[data-contact-submit]");
+        var status = form.querySelector("[data-turnstile-status]");
+        function setStatus(message) {
+          if (status) status.textContent = message || "";
+        }
+        function lock(message) {
+          if (submit) submit.disabled = true;
+          setStatus(message);
+        }
+        function unlock(message) {
+          if (submit) submit.disabled = false;
+          setStatus(message);
+        }
+        lock("");
+        var fallback = window.setTimeout(function () {
+          unlock("");
+        }, 10000);
+        window.onTurnstileSuccess = function () {
+          window.clearTimeout(fallback);
+          unlock("");
+        };
+        window.onTurnstileError = function () {
+          window.clearTimeout(fallback);
+          lock("Security check failed. Please retry below.");
+        };
+        window.onTurnstileExpired = function () {
+          lock("Security check expired. Please complete it again.");
+        };
+      })();
+        </script>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
                 async
                 defer></script>

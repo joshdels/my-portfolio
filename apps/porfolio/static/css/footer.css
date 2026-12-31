@@ -1,24 +1,25 @@
 .footer {
   background-color: var(--color-green-deep);
   color: var(--color-text-light);
-  padding: clamp(4rem, 8vw, 6rem) 3rem 3rem;
+  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem) 3rem;
 }
 
 .footer .content,
 .footer .bottom {
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
 }
 
 .footer .content {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr auto auto;
+  column-gap: clamp(3rem, 7vw, 7rem);
+  row-gap: 3rem;
+  align-items: start;
 }
 
 .footer .content .headers p {
   color: var(--color-text-muted);
+  max-width: 52ch;
 }
 
 .footer .content div {
@@ -53,8 +54,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 2rem;
-  padding-top: 1rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--color-text-muted-dark);
   color: var(--color-text-muted);
 }

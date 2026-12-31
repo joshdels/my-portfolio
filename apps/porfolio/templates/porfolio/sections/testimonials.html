@@ -1,0 +1,38 @@
+{% if testimonials %}
+    <section id="testimonials"
+             data-nav-theme="dark"
+             class="container container-section"
+             aria-labelledby="testimonials-heading">
+        <div class="testimonials-header" data-reveal>
+            <h2 id="testimonials-heading">What people say</h2>
+        </div>
+        <div class="testimonials-carousel" data-testimonials>
+            <ul class="testimonials-track"
+                data-testimonials-track
+                data-reveal-grid
+                tabindex="0"
+                role="group"
+                aria-label="Testimonials, scroll for more">
+                {% for testimonial in testimonials %}
+                    <li class="testimonial-card">
+                        <figure>
+                            <blockquote>{{ testimonial.quote }}</blockquote>
+                            <figcaption>
+                                <span class="testimonial-author">{{ testimonial.author }}</span>
+                                {% if testimonial.role or testimonial.company %}
+                                    <span class="testimonial-meta">
+                                        {{ testimonial.role }}{% if testimonial.role and testimonial.company %}, {% endif %}{{ testimonial.company }}
+                                    </span>
+                                {% endif %}
+                            </figcaption>
+                        </figure>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="testimonials-dots"
+                 data-testimonials-dots
+                 role="tablist"
+                 aria-label="Choose testimonials to show"></div>
+        </div>
+    </section>
+{% endif %}

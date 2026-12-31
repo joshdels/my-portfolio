@@ -7,7 +7,6 @@
 {% block content %}
     <div class="container projects-index" data-nav-theme="light">
         <header class="projects-header">
-            <p class="eyebrow">Joshua De Leon / Portfolio</p>
             <h1>{{ page.title }}</h1>
             {% if page.intro %}<div class="projects-intro">{{ page.intro|richtext }}</div>
         {% else %}<p class="projects-intro">Explore my GIS work through each task, the source data, my contribution, methods, checks, outputs, and limitations. These projects reflect my growing practical experience and readiness to support GIS teams in Australia and other international settings.</p>{% endif %}
@@ -23,7 +22,6 @@
     {% if selected_projects %}
         <section class="projects-list" aria-labelledby="featured-heading">
             <header class="section-header">
-                <p class="eyebrow">Featured</p>
                 <h2 id="featured-heading">Selected work</h2>
             </header>
             <div class="project-grid">
@@ -36,7 +34,6 @@
     {% if projects %}
         <section class="projects-list" aria-labelledby="more-heading">
             <header class="section-header">
-                <p class="eyebrow">Explore</p>
                 <h2 id="more-heading">More projects</h2>
             </header>
             <div class="project-grid">

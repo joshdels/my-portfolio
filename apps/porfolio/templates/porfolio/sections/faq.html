@@ -1,0 +1,23 @@
+{% if seo.faqs %}
+    <section id="faq"
+             data-nav-theme="light"
+             class="container"
+             aria-labelledby="faq-heading">
+        <div class="faq-header" data-reveal>
+            <h2 id="faq-heading">Common questions</h2>
+            <p>Quick answers for teams and clients weighing a project.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+            {% for question, answer in seo.faqs %}
+                <details class="faq-item"{% if forloop.first %} open{% endif %}>
+                    <summary>{{ question }}</summary>
+                    <p>{{ answer }}</p>
+                </details>
+            {% endfor %}
+        </div>
+        <div class="faq-cta" data-reveal>
+            <p>Didn't find your answer?</p>
+            <a class="btn btn-primary" href="{% url 'contact' %}">Ask a question</a>
+        </div>
+    </section>
+{% endif %}

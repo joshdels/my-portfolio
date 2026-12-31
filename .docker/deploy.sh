@@ -45,6 +45,11 @@ echo "Running production checks with the tested image."
 echo "Applying existing database migrations."
 "${compose[@]}" run --rm --no-deps web python manage.py migrate --noinput
 
+echo "Warming image renditions so the first public request is not cold."
+# Best-effort: a transient B2 issue must not block a rollout. Renditions that
+# are not warmed here are generated lazily on first request as before.
+"${compose[@]}" run --rm --no-deps web python manage.py warm_renditions || true
+
 rollout_started=true
 "${compose[@]}" up -d --no-build --remove-orphans
 

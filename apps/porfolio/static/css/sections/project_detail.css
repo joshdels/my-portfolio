@@ -207,9 +207,20 @@
 
 /* ---------- Quotes ---------- */
 .project-quotes blockquote {
+  position: relative;
   margin: 0;
-  padding: 2rem;
+  padding: 3rem 2rem 2rem;
   background: white;
+  border: 1px solid var(--color-border);
+}
+
+.project-quotes blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.75rem;
+  left: 1.25rem;
+  font: 700 3rem/1 var(--font-heading);
+  color: var(--color-green);
 }
 
 .project-quotes blockquote p {

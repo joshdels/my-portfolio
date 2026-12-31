@@ -10,7 +10,7 @@ from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
 
 from apps.porfolio import urls as porfolio_urls
-from apps.porfolio.seo import ContactSitemap, robots
+from apps.porfolio.seo import ContactSitemap, robots, llms_txt
 from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.contrib.sitemaps.sitemap_generator import Sitemap
 
@@ -33,6 +33,7 @@ urlpatterns = [
     path("healthz/", health, name="health"),
     path("services/", include("apps.services.urls")),
     path("robots.txt", robots, name="robots"),
+    path("llms.txt", llms_txt, name="llms_txt"),
     path("sitemap.xml", sitemap, {"sitemaps": {"pages": Sitemap, "contact": ContactSitemap}}, name="sitemap"),
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),

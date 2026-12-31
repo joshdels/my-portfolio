@@ -99,11 +99,19 @@ class PublicPageCacheMiddlewareTests(SimpleTestCase):
         self.assertEqual(second.content, b"response 1")
         self.assertEqual(self.calls, 1)
 
-    def test_search_and_admin_responses_bypass_page_cache(self):
+    def test_filter_urls_are_cached_per_query_and_admin_bypasses(self):
+        # Identical public filter/search URLs are served from cache (one view
+        # call), since they are deterministic and anonymous.
         self.middleware(self.request("/projects/?q=gis"))
         self.middleware(self.request("/projects/?q=gis"))
-        admin_response = self.middleware(self.request("/admin/"))
+        self.assertEqual(self.calls, 1)
 
+        # A different query string is a distinct cache entry.
+        self.middleware(self.request("/projects/?q=survey"))
+        self.assertEqual(self.calls, 2)
+
+        # Admin is never cached and is marked no-cache.
+        admin_response = self.middleware(self.request("/admin/"))
         self.assertEqual(self.calls, 3)
         self.assertIn("no-cache", admin_response.headers["Cache-Control"])
 

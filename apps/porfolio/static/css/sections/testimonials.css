@@ -1,0 +1,141 @@
+#testimonials {
+  background: var(--color-green-dark);
+  color: var(--color-text-light);
+}
+
+.testimonials-header {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.testimonials-header h2 {
+  margin: 0;
+}
+
+/* Horizontal, snap-scrolling track that shows two cards at a time. Native
+   overflow keeps it usable without JS; the dots below page through it when JS
+   runs. The scrollbar is hidden so paging reads as a clean, centred carousel. */
+.testimonials-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 2);
+  gap: 2rem;
+  width: 100%;
+  /* Centre the cards when they fit (a lone or leftover card sits in the middle);
+     fall back to start-aligned when they overflow so the start stays reachable. */
+  justify-content: safe center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.testimonials-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials-track:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+.testimonial-card {
+  scroll-snap-align: start;
+}
+
+.testimonial-card figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  margin: 0;
+  padding: 2.5rem;
+  border: 1px solid rgb(245 240 235 / 22%);
+}
+
+.testimonial-card blockquote {
+  position: relative;
+  margin: 0;
+  padding-top: 2rem;
+  font: 400 1.2rem/1.6 var(--font-heading);
+}
+
+.testimonial-card blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.5rem;
+  left: -0.25rem;
+  font: 700 3.5rem/1 var(--font-heading);
+  color: var(--color-orange);
+}
+
+.testimonial-card figcaption {
+  margin-top: auto;
+}
+
+.testimonial-author {
+  display: block;
+  font-weight: 500;
+}
+
+.testimonial-meta {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-orange);
+  font: 0.8rem/1.4 var(--font-mono);
+}
+
+/* Dots are JS-driven and built in JS, so the row only appears when JS is
+   present and the track overflows. */
+.testimonials-dots {
+  display: none;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.js .testimonials-dots:not(:empty) {
+  display: flex;
+}
+
+.js .testimonials-carousel.is-static .testimonials-dots {
+  display: none;
+}
+
+.testimonials-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgb(245 240 235 / 45%);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.testimonials-dot:hover {
+  border-color: var(--color-orange);
+}
+
+.testimonials-dot:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.testimonials-dot[aria-selected="true"] {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .testimonials-track {
+    grid-auto-columns: 100%;
+  }
+
+  .testimonial-card figure {
+    padding: 2rem;
+  }
+}

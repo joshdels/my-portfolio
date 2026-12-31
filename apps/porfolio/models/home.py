@@ -3,6 +3,7 @@ from wagtail.fields import RichTextField
 from wagtail.models import Page
 
 from .projects import Project
+from .testimonials import Testimonial
 
 
 class HomePage(Page):
@@ -30,6 +31,15 @@ class HomePage(Page):
             .public()
             .filter(selected=True)
             .order_by("selected_order", "-first_published_at")
+            # Prefetch everything the project cards read, so the home page
+            # renders in a handful of queries instead of ~3 per card.
+            .prefetch_related(
+                "project_images__image",
+                "project_type_items__project_type",
+                "tool_items__tool",
+            )
         )
+
+        context["testimonials"] = Testimonial.objects.filter(featured=True)
 
         return context

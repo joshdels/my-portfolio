@@ -2,16 +2,15 @@
          class="container container-section"
          data-nav-theme="light"
          aria-labelledby="selected-heading">
-    <div class="section-header">
-        <span class="eyebrow">Projects / Selected work</span>
+    <div class="section-header" data-reveal>
         <h2 id="selected-heading">GIS work, methods, and lessons.</h2>
-        <p>Projects showing the task, source data, my actual contribution, technical decisions, checks, outputs, and limitations.</p>
+        <p>Each one shows the task, what I actually did, how I checked it, and where its limits are.</p>
     </div>
-    <div class="project-grid">
+    <div class="project-grid" data-reveal-grid>
         {% for project in selected_projects|slice:":6" %}
             {% include "porfolio/components/project_card.html" %}
         {% empty %}<p>Projects coming soon.</p>{% endfor %}
     </div>
     {% if seo.projects_url %}<div class="section-action"><a href="{{ seo.projects_url }}"
-   class="btn btn-line-black">View all projects →</a></div>{% endif %}
+   class="btn btn-primary">View all projects</a></div>{% endif %}
 </section>

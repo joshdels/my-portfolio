@@ -30,7 +30,7 @@ def portfolio_meta(context):
     is_index = isinstance(page, ProjectsIndexPage)
     is_contact = request.path == reverse("contact")
     is_services = request.path == reverse("services:index")
-    description = "Joshua De Leon is a GIS practitioner in Davao, Philippines who helps firms and teams organise spatial data, build GIS databases, and create mapping systems for everyday work. Open to remote GIS roles and clearly scoped offshore projects."
+    description = "Joshua De Leon helps land, planning, and survey teams turn scattered spatial data into reliable databases, automated maps, and web GIS. GIS practitioner in Tagum City, Philippines (UTC+8), available for remote projects."
     title = "Joshua De Leon | GIS Practitioner & Spatial Systems"
     if is_index:
         title = "GIS Development & Spatial Systems | Joshua De Leon"
@@ -40,7 +40,7 @@ def portfolio_meta(context):
         description = page.description
     elif is_contact:
         title = "Contact Joshua De Leon | GIS Developer"
-        description = "Contact Joshua De Leon in Davao, Philippines (UTC+8) about a remote GIS Developer role, geospatial development, or a clearly scoped GIS project."
+        description = "Contact Joshua De Leon in Tagum City, Philippines (UTC+8) about a remote GIS Developer role, geospatial development, or a clearly scoped GIS project."
     elif is_services:
         title = "GIS Development & Services | Joshua De Leon"
         description = "How Joshua De Leon helps a team work from one spatial system: large datasets, automated map work, databases, and browser based mapping tools."
@@ -62,9 +62,9 @@ def portfolio_meta(context):
     graph = [{"@type": "Person", "@id": person_id, "name": "Joshua De Leon",
               "alternateName": "Joshdels", "url": home_absolute,
               "jobTitle": "GIS Practitioner",
-              "description": "GIS practitioner in Davao, Philippines who helps firms and teams organise spatial data, build GIS databases, and create mapping systems. Open to remote GIS roles and clearly scoped offshore projects.",
-              "homeLocation": {"@type": "Place", "name": "Davao, Philippines",
-                               "address": {"@type": "PostalAddress", "addressLocality": "Davao",
+              "description": "GIS practitioner in Tagum City, Philippines who helps land, planning, and survey teams turn scattered spatial data into reliable databases, automated maps, and web GIS. Available for remote projects.",
+              "homeLocation": {"@type": "Place", "name": "Tagum City, Philippines",
+                               "address": {"@type": "PostalAddress", "addressLocality": "Tagum City",
                                            "addressCountry": "PH"}},
               "knowsAbout": ["GIS development", "Geospatial development", "Spatial data systems", "Large spatial datasets", "Parcel data", "Remote sensing", "Cartography", "GIS/CAD workflows", "Spatial databases", "Web mapping", "WebGIS", "QGIS", "ArcGIS", "PostGIS", "Python", "Django"],
               "sameAs": ["https://github.com/joshdels", "https://www.linkedin.com/in/joshua-de-leon-8b0310301/"]},
@@ -118,11 +118,63 @@ def portfolio_meta(context):
             work["spatialCoverage"] = page.location
         graph[-1]["mainEntity"] = {"@id": work_id}
         graph.append(work)
+
+    # Service entity (generative/answer engines) + an FAQ block (answer engines).
+    faqs = []
+    if is_home or is_services:
+        offered = [
+            ("Large spatial data systems",
+             "Parcel and field datasets into the millions, modelled in PostGIS and kept fast to query and serve."),
+            ("GeoAI and remote sensing",
+             "Machine learning on satellite and drone imagery for land classification, object and change detection."),
+            ("Drone mapping and photogrammetry",
+             "UAV imagery turned into orthomosaics, elevation models, and survey-ready layers."),
+            ("Custom WebGIS and GIS, CAD, BIM integration",
+             "Browser-based GIS that brings CAD, BIM, and GIS into one system a team can run from."),
+        ]
+        graph.append({
+            "@type": "ProfessionalService", "@id": home_absolute + "#service",
+            "name": "Joshdels GIS and WebGIS services", "url": home_absolute,
+            "image": image_url, "provider": {"@id": person_id},
+            "areaServed": [{"@type": "Country", "name": "Australia"},
+                           {"@type": "Place", "name": "Remote, worldwide"}],
+            "serviceType": ["GIS development", "WebGIS", "Spatial data engineering",
+                            "GeoAI", "Drone mapping and photogrammetry",
+                            "GIS, CAD, and BIM integration"],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog", "name": "GIS services",
+                "itemListElement": [
+                    {"@type": "Offer", "itemOffered": {
+                        "@type": "Service", "name": name, "description": desc}}
+                    for name, desc in offered]}})
+    if is_home:
+        faqs = [
+            ("What does Joshua De Leon do?",
+             "I'm a GIS developer who helps land, planning, and survey teams turn scattered spatial data into reliable databases, automated maps, and web GIS."),
+            ("What's your background?",
+             "I come from agricultural and biosystems engineering and moved into GIS building spatial data systems. I've handled parcel data in the millions of records, automated slow manual map work, and shipped mapping tools that run in the browser, with documented checks and results that come out the same way every time."),
+            ("Where are you based, and do you work with Australian teams?",
+             "I'm in Tagum City, Philippines (UTC+8). I work remotely with Australian and international teams, and the time zone overlaps well with Australian business hours."),
+            ("What tools and technologies do you use?",
+             "ArcGIS, QGIS, and PostGIS for spatial data; Python, Django, and web mapping for building and automating; plus drone photogrammetry and GeoAI workflows."),
+            ("What kind of GIS projects do you take on?",
+             "Large spatial and parcel databases, automated map production, custom web GIS, and GIS, CAD, and BIM integration, from ongoing work to small, clearly scoped tasks."),
+            ("How do we start working together?",
+             "Send a short message through the contact page describing your task, project, or role, and I'll reply with clear next steps."),
+        ]
+        graph.append({
+            "@type": "FAQPage", "@id": canonical + "#faq",
+            "mainEntity": [
+                {"@type": "Question", "name": question,
+                 "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                for question, answer in faqs]})
+
     # Escape HTML delimiters before embedding JSON in a script element.
     schema = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True)
     schema = schema.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     return {"title": title, "description": description, "canonical": canonical,
             "image": image_url, "schema": mark_safe(schema), "home": home,
             "projects_url": projects_url, "is_home": is_home, "is_services": is_services,
+            "faqs": faqs,
             # Index real content; keep previews and filter/search URLs out of search.
             "noindex": bool(getattr(request, "is_preview", False) or request.GET.get("type") or request.GET.get("q") or (not page and not is_contact and not is_services))}

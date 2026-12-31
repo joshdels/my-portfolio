@@ -18,8 +18,14 @@
   margin-bottom: 4rem;
 }
 
-.contact-header .eyebrow {
-  margin-bottom: 1.25rem;
+/* Carries the hero's dynamic local-time line onto the contact page so the two
+   read as one voice; rust keeps it legible on the light background where the
+   hero uses orange on dark. */
+.contact-header .hero-clock {
+  margin: 0 0 1.25rem;
+  font: 0.8rem/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--color-rust);
 }
 
 .contact-header h1 {
@@ -139,6 +145,28 @@
   min-height: 160px;
   resize: vertical;
   line-height: 1.6;
+}
+
+
+/* ---------- Turnstile ---------- */
+
+.turnstile-group {
+  margin-bottom: 1.5rem;
+}
+
+.turnstile-status:empty {
+  display: none;
+}
+
+.turnstile-status {
+  margin: 0.75rem 0 0;
+  color: var(--color-rust);
+  font-size: 0.8rem;
+}
+
+.contact-form button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 

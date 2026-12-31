@@ -70,7 +70,23 @@ CACHES = {
             "MAX_ENTRIES": 1000,
             "CULL_FREQUENCY": 3,
         },
-    }
+    },
+    # Wagtail looks up this alias for image renditions (falling back to
+    # "default" otherwise). Giving it its own long-lived store keeps rendition
+    # lookups off the database and stops them from competing with — and being
+    # evicted by — the 300s page cache. Renditions only change when an image is
+    # re-uploaded, so they can live far longer than rendered HTML.
+    "renditions": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": os.environ.get(
+            "DJANGO_RENDITION_CACHE_LOCATION", "/tmp/joshdels-renditions"
+        ),
+        "TIMEOUT": int(os.environ.get("RENDITION_CACHE_SECONDS", str(60 * 60 * 24 * 7))),
+        "OPTIONS": {
+            "MAX_ENTRIES": 5000,
+            "CULL_FREQUENCY": 4,
+        },
+    },
 }
 
 # Public Wagtail pages share one cache across workers. This short TTL bounds

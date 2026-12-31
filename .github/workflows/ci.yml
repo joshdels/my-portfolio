@@ -22,6 +22,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      # Allow Trivy to publish vulnerability findings to the GitHub Security tab.
+      security-events: write
     outputs:
       image: ${{ steps.image.outputs.name }}
 
@@ -57,6 +59,44 @@ jobs:
           cache-from: type=gha,scope=portfolio-production
           cache-to: type=gha,mode=max,scope=portfolio-production
 
+      # Scan the exact image we will ship for OS and Python-package CVEs, in
+      # GitHub, before it is ever pushed or pulled by the server. The SARIF
+      # report is advisory (it never fails the build) so findings stay visible
+      # in the Security tab even when nothing is blocking.
+      - name: Scan image for vulnerabilities (report)
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}:${{ github.sha }}
+          scan-type: image
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH,MEDIUM
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Upload Trivy report to the Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-image
+
+      # Gate the pipeline: fail before publish if the image ships a fixable
+      # CRITICAL or HIGH CVE. The DB is already cached from the step above.
+      - name: Fail on fixable critical/high CVEs
+        uses: aquasecurity/trivy-action@0.36.0
+        env:
+          TRIVY_SKIP_DB_UPDATE: "true"
+          TRIVY_SKIP_JAVA_DB_UPDATE: "true"
+        with:
+          image-ref: ${{ steps.image.outputs.name }}:${{ github.sha }}
+          scan-type: image
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          vuln-type: os,library
+          exit-code: "1"
+
       - name: Run Django tests in the production image
         run: |
           docker run --rm \
@@ -70,6 +110,29 @@ jobs:
             -e DJANGO_SETTINGS_MODULE=config.settings.test \
             ${{ steps.image.outputs.name }}:${{ github.sha }} \
             python manage.py check --settings=config.settings.test
+
+      # Prove the image actually boots and serves before the server ever pulls
+      # it: start the real gunicorn entrypoint and poll the liveness endpoint.
+      # /healthz/ is dependency-free, so this needs no database or secrets.
+      - name: Smoke-test the booted image
+        run: |
+          set -Eeuo pipefail
+          image="${{ steps.image.outputs.name }}:${{ github.sha }}"
+          docker run -d --name portfolio-smoke \
+            -e DJANGO_SETTINGS_MODULE=config.settings.test \
+            -p 8000:8000 "$image"
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/healthz/ | grep -qx ok; then
+              echo "Image booted and reported healthy."
+              docker rm -f portfolio-smoke >/dev/null 2>&1 || true
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Image never reported healthy. Recent logs:" >&2
+          docker logs --tail=100 portfolio-smoke || true
+          docker rm -f portfolio-smoke >/dev/null 2>&1 || true
+          exit 1
 
       - name: Log in to GitHub Container Registry
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

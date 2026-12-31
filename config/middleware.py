@@ -6,10 +6,14 @@ from django.views.decorators.cache import cache_page
 
 
 class PublicPageCacheMiddleware:
-    """Cache only clean, anonymous GET/HEAD requests handled by Wagtail.
+    """Cache anonymous GET/HEAD requests handled by Wagtail.
 
-    Admin, forms, previews, query-string filters, and operational endpoints are
-    deliberately excluded so caching cannot hide edits or user-specific state.
+    Admin, forms, previews, and operational endpoints are deliberately excluded
+    so caching cannot hide edits or user-specific state. Public filter and
+    search URLs (``?type=`` / ``?q=``) ARE cached: they are deterministic and
+    anonymous, and ``cache_page`` already keys on the full URL including the
+    query string, so each filter gets its own short-lived entry. This is the
+    high-traffic path on the project index, which was previously uncached.
     """
 
     excluded_prefixes = (
@@ -30,7 +34,6 @@ class PublicPageCacheMiddleware:
         should_cache = (
             self.timeout > 0
             and request.method in {"GET", "HEAD"}
-            and not request.GET
             and not request.user.is_authenticated
             and not request.path.startswith(self.excluded_prefixes)
             and not getattr(request, "is_preview", False)

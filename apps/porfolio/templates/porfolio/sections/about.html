@@ -1,9 +1,9 @@
 {% load static %}
 <section id="about"
          data-nav-theme="warm"
-         class="container container-two-columns">
+         class="container container-two-columns"
+         data-reveal-grid>
     <div>
-        <span>About Me</span>
         <div class="header">
             <h2>Joshua De Leon</h2>
             <div class="button-horizontal">
@@ -21,24 +21,21 @@
             </div>
         </div>
         <p>
-            I'm a GIS developer based in Davao, Philippines (UTC+8), with a
-            background in agricultural and biosystems engineering. Most of my
-            work is managing large spatial systems: parcel and field data, the
-            maps made from it, and the databases and tools behind them, so that
-            scattered data becomes something a team can run.
+            I'm a GIS developer in Tagum City, Philippines (UTC+8), with a
+            background in agricultural and biosystems engineering. I build and
+            look after the spatial data, databases, and tools teams run on.
         </p>
         <p>
-            I use Python, Django, and mapping tools alongside QGIS and ArcGIS,
-            and I've built systems that handle millions of parcel records, taken
-            slow manual map work and made it run on its own, and delivered
-            mapping tools that run in the browser. I care about reliable data,
-            work that runs the same way every time, and clear notes on the
-            decisions made. My next step is a remote GIS Developer or Geospatial
-            Developer role, ideally with an Australian or international team
-            that works well with my UTC+8 time zone. I'm also available for
-            small, clearly scoped GIS projects.
+            I've handled parcel systems in the millions of records, turned slow
+            manual map work into steps that run on their own, and shipped mapping
+            tools that work in the browser, with data you can trust and results
+            that come out the same way every time.
         </p>
-        <a href="{% url 'contact' %}" class="btn btn-primary">Get in Touch</a>
+        <p>
+            I work with Australian and international teams across the UTC+8 time
+            zone, on ongoing work or small, clearly scoped projects.
+        </p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Start a project</a>
     </div>
     <div>
         <img src="{% static 'assets/joshua.png' %}"

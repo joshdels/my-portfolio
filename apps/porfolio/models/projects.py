@@ -69,12 +69,19 @@ class ProjectsIndexPage(Page):
         project_type = request.GET.get("type")
         search_query = request.GET.get("q", "").strip()
 
-        # Base project queryset
+        # Base project queryset. Prefetch the card relations once here so both
+        # the selected and the "more projects" lists render without firing
+        # ~3 queries per card (images, project types, and tools).
         projects = (
             Project.objects.child_of(self)
             .live()
             .public()
             .order_by(F("date").desc(nulls_last=True))
+            .prefetch_related(
+                "project_images__image",
+                "project_type_items__project_type",
+                "tool_items__tool",
+            )
         )
 
         # Filter by project type

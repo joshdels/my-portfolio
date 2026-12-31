@@ -108,7 +108,6 @@
         {% if page.videos.all %}
             <section class="project-section">
                 <header class="section-header">
-                    <p class="eyebrow">Demonstration</p>
                     <h2>Videos</h2>
                 </header>
                 <div class="project-videos">
@@ -126,13 +125,12 @@
         {% if page.quotes.all %}
             <section class="project-section">
                 <header class="section-header">
-                    <p class="eyebrow">Testimonial</p>
-                    <h2>What They Said</h2>
+                    <h2>What they said</h2>
                 </header>
                 <div class="project-quotes">
                     {% for quote in page.quotes.all %}
                         <blockquote>
-                            <p>"{{ quote.quote }}"</p>
+                            <p>{{ quote.quote }}</p>
                             {% if quote.author %}
                                 <footer>
                                     <strong>{{ quote.author }}</strong>

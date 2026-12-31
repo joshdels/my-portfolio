@@ -23,6 +23,7 @@
 
 .project-card-image {
   display: block;
+  position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--color-bg-soft);
@@ -34,6 +35,49 @@
   height: 100%;
   /* Portfolio screenshots and map layouts are evidence: never crop labels. */
   object-fit: contain;
+}
+
+/* Skeleton loading: a shimmer placeholder covers the image frame until the
+   image reports loaded. Gated on `.js` so no-JS visitors always see the image;
+   the shimmer animation is dropped under prefers-reduced-motion globally. */
+.js .project-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      100deg,
+      var(--color-bg-soft) 30%,
+      rgb(255 255 255 / 55%) 50%,
+      var(--color-bg-soft) 70%
+    );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+.js .project-card-image img {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.js .project-card-image.is-loaded::after {
+  opacity: 0;
+  animation: none;
+}
+
+.js .project-card-image.is-loaded img {
+  opacity: 1;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
 }
 
 .project-card-content {
@@ -61,6 +105,13 @@
   margin: 0;
   font: 500 1.6rem/1.2 var(--font-heading);
   overflow-wrap: anywhere;
+  /* Keep titles to two lines so every card in a row starts its body at the
+     same height. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-card h3 a {
@@ -87,6 +138,13 @@
   margin: 1rem 0 1.5rem;
   color: var(--color-text-muted-dark);
   line-height: 1.7;
+  /* Clamp card blurbs to a uniform three lines; the full text lives on the
+     project page. */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-tools {
@@ -94,7 +152,7 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0;
-  margin: auto 0 1.5rem;
+  margin: 0 0 1.25rem;
   list-style: none;
   color: var(--color-green-dark);
   font: 0.75rem/1.5 var(--font-mono);
@@ -115,6 +173,11 @@
   border-top: 1px solid var(--color-border);
   padding-top: 1rem;
   font: 0.8rem var(--font-mono);
+  /* Pin the footer to the bottom of the card so the "Explore project" row
+     lines up across every card, with or without a tools list. Previously the
+     bottom-spacer lived on .project-tools, which vanished on cards with no
+     tools and let the footer float up. */
+  margin-top: auto;
 }
 
 @media (max-width: 900px) {

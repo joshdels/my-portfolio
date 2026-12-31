@@ -9,6 +9,13 @@
 
   text-align: center;
 }
+#hero .hero-clock {
+  margin: 0 0 1.25rem;
+  font: 0.8rem/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--color-orange);
+}
+
 #hero h1 {
   font-family: var(--font-heading);
   max-width: 1200px;

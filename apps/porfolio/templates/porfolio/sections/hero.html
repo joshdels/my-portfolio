@@ -1,15 +1,15 @@
 <section id="hero" data-nav-theme="dark" class="container container-section">
+    <p class="hero-clock" data-hero-clock hidden></p>
     <h1>GIS databases and mapping systems built for everyday work.</h1>
     <p>
-        I'm a GIS practitioner based in Davao, Philippines (UTC+8). I help firms
-        and teams organise scattered spatial data, build reliable GIS databases,
-        and create mapping tools that support day-to-day work. I'm open to remote
-        GIS roles, offshore projects, and collaboration with international teams.
+        I help land, planning, and survey teams turn scattered spatial data into
+        reliable databases, automated maps, and web GIS they can run from. Based
+        in Tagum City, Philippines (UTC+8) and available for remote projects.
     </p>
-    <span>ArcGIS · QGIS · Spatial data systems · Python · PostGIS · Django · Web mapping</span>
+    <span>ArcGIS · QGIS · PostGIS · Python · Django · Web mapping</span>
     <div class="button-section">
+        <a href="{% url 'contact' %}" class="btn btn-secondary">Start a project</a>
         <a href="{{ seo.projects_url|default:seo.home }}"
-           class="btn btn-line-primary">View Projects</a>
-        <a href="{% url 'contact' %}" class="btn btn-secondary">Let's Talk</a>
+           class="btn btn-line-primary">See the work</a>
     </div>
 </section>

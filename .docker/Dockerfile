@@ -38,7 +38,10 @@ WORKDIR /app
 # Patch the base image's setuptools past CVE-2025-47273 (PackageIndex path
 # traversal). It ships with python:3.14-slim under /usr/local and is not a
 # project dependency, so it must be upgraded here rather than via uv.lock.
-RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+# --force-reinstall collapses the old dist-info in this layer so a cached
+# gha build layer can never leave the vulnerable 70.3.0 metadata behind.
+RUN pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
+    && python -c "import importlib.metadata as m; assert tuple(map(int, m.version('setuptools').split('.')[:2])) >= (78, 1), m.version('setuptools')"
 
 COPY --from=builder /opt/venv /opt/venv
 COPY --from=builder /app /app

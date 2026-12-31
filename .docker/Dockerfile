@@ -46,6 +46,35 @@ RUN pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" 
 COPY --from=builder /opt/venv /opt/venv
 COPY --from=builder /app /app
 
+# The /usr/local patch above cannot reach the project environment, which is
+# copied in afterwards. A clean `uv sync` never installs setuptools into
+# /opt/venv, but a stale GHA build-cache layer can leave the vulnerable 70.3.0
+# behind there, past the /usr/local fix. setuptools is not a runtime
+# dependency, so purge any copy from the venv, then fail the build if a
+# setuptools older than the CVE-2025-47273 fix survives anywhere in the image.
+# This step always runs even when upstream layers are cache hits, so the shipped
+# image is deterministic regardless of what the build cache carried forward.
+RUN rm -rf /opt/venv/lib/python*/site-packages/setuptools \
+           /opt/venv/lib/python*/site-packages/setuptools-*.dist-info \
+           /opt/venv/lib/python*/site-packages/pkg_resources \
+           /opt/venv/lib/python*/site-packages/_distutils_hack \
+           /opt/venv/lib/python*/site-packages/distutils-precedence.pth \
+    && python - <<'PY'
+import glob, sys
+bad = []
+for path in glob.glob("/**/setuptools-*.dist-info", recursive=True):
+    version = path.split("setuptools-")[-1].rsplit(".dist-info", 1)[0]
+    try:
+        parts = tuple(int(n) for n in version.split(".")[:2])
+    except ValueError:
+        continue
+    if parts < (78, 1):
+        bad.append((path, version))
+if bad:
+    sys.exit("Vulnerable setuptools present: %r" % (bad,))
+print("setuptools OK:", glob.glob("/**/setuptools-*.dist-info", recursive=True))
+PY
+
 RUN groupadd --system portfolio \
     && useradd --system --gid portfolio --home-dir /app --shell /usr/sbin/nologin portfolio \
     && chown -R portfolio:portfolio /app

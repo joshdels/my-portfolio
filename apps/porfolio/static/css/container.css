@@ -2,6 +2,16 @@
   padding: clamp(2rem, 5vw, 4rem);
 }
 
+/* Home sections keep their full-bleed backgrounds but hold content to the
+   shared measure: the inline padding grows to centre an 82rem column once the
+   viewport is wider than the measure, and falls back to the normal clamp on
+   narrower screens. Backgrounds stay edge-to-edge because they sit on the
+   section, not the content. Scoped to the home stack so the services page,
+   which already centres its own children on --measure, is left untouched. */
+.home-scroll [data-home-stack] > * {
+  padding-inline: max(var(--gutter-min), calc((100% - var(--measure)) / 2));
+}
+
 .container-section {
   min-height: calc(100svh - 5rem);
 

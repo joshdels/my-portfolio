@@ -1,9 +1,11 @@
 /* ---------- Project Index ---------- */
 .projects-index {
-  /* Fill the full page width (like the navbar) instead of capping at 1600px,
-     so the header and project grid use the whole viewport. The .container
-     padding supplies the side gutters. */
+  /* Hold the header, filter, and project grid to the shared measure and centre
+     them, matching the navbar, footer, and the other pages. The inline padding
+     grows to centre the measure column on wide screens and falls back to the
+     normal gutter below it. */
   width: 100%;
+  padding-inline: max(var(--gutter-min), calc((100% - var(--measure)) / 2));
 }
 
 .projects-header {

@@ -1,5 +1,11 @@
+/* --gutter is the small-screen side padding (matches the navbar/footer).
+   --measure is the shared reading column from :root; content is centred on
+   it, like the footer and home sections, so every page lines up on wide
+   screens while section backgrounds run full-bleed. */
 .services-page {
-  padding-block: 4rem;
+  --gutter: var(--gutter-min);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-inline: var(--gutter);
 }
 
 .home-scroll [data-home-stack] > .services-page {
@@ -7,42 +13,214 @@
   background: var(--color-bg);
 }
 
+/* Intro ------------------------------------------------------------------ */
+
 .services-intro {
-  max-width: 52rem;
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
-.services-page p {
+.services-intro h1 {
+  margin: 0;
+  text-align: left;
+}
+
+.services-lead {
+  margin: 1.25rem 0 0;
+  max-width: 46rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   line-height: 1.7;
+  color: var(--color-text-muted-dark);
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  margin-block: 3rem;
-}
+/* Service index list ----------------------------------------------------- */
 
-.services-grid article {
+.services-list {
+  max-width: var(--measure);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--color-green-dark);
-  padding-top: 1rem;
 }
 
-.services-grid h2,
-.services-grid h3 {
-  font: 500 1.7rem/1.2 var(--font-heading);
+.service-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(13rem, 20rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-inline: calc(-1 * clamp(0.75rem, 1.5vw, 1.25rem));
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.25s ease;
 }
+
+.service-row:hover {
+  background-color: var(--color-bg-soft);
+}
+
+.service-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.service-num {
+  font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--font-heading);
+  color: var(--color-green);
+}
+
+.service-icon {
+  display: inline-flex;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--color-green-dark);
+}
+
+.service-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.service-body {
+  display: contents;
+}
+
+.service-body h2 {
+  margin: 0;
+  font: 500 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--font-heading);
+}
+
+.service-body p {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-dark);
+}
+
+/* Handover --------------------------------------------------------------- */
 
 .services-handover {
-  max-width: 48rem;
+  /* Full-bleed: cancel the page gutter so the panel reaches the viewport
+     edges and meets the footer, then pad the content back onto the same
+     gutter so its left/right edges line up with the navbar and footer. */
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+  margin-inline: calc(-1 * var(--gutter));
+  margin-bottom: calc(-1 * clamp(3rem, 7vw, 5.5rem));
+  /* This panel is full-bleed (negative margin above), so its own 100% is one
+     --gutter narrower than the page. Add --gutter back to the centring term so
+     the content lands on the same measure column as the intro, list, nav, and
+     footer instead of one gutter to the left. max(0px, …) keeps the extra from
+     going negative on narrow screens, where only --gutter applies. */
+  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-inline: calc(var(--gutter) + max(0px, (100% - var(--measure)) / 2));
+  background: var(--color-green-dark);
+  color: var(--color-text-light);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
 }
 
-.services-note {
-  margin-top: 2rem;
-  font-size: 0.875rem;
+.services-handover-lead {
+  max-width: 30rem;
 }
 
-@media (max-width: 800px) {
-  .services-grid {
+.services-handover-lead h2 {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-light);
+}
+
+.services-handover-lead p {
+  margin: 0 0 2rem;
+  line-height: 1.7;
+  color: var(--color-bg-soft);
+}
+
+.services-handover-lead .btn-primary {
+  background-color: var(--color-bg);
+  color: var(--color-green-dark);
+}
+
+.services-handover-lead .btn-primary:hover {
+  background-color: var(--color-rust);
+  color: var(--color-text-light);
+}
+
+.handover-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.handover-list li {
+  padding: 1rem 0;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.handover-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.handover-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: var(--color-orange);
+}
+
+.handover-text {
+  display: block;
+  line-height: 1.6;
+  color: var(--color-bg-soft);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  /* Heading beside number/icon, description stacked below both. */
+  .service-row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    column-gap: 2rem;
+    row-gap: 0.85rem;
+  }
+
+  .service-rail {
+    grid-row: span 2;
+  }
+
+  .service-body h2 {
+    grid-column: 2;
+  }
+
+  .service-body p {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 820px) {
+  .services-handover {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 0.85rem;
+  }
+
+  .service-rail {
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .service-body h2,
+  .service-body p {
+    grid-column: 1;
   }
 }

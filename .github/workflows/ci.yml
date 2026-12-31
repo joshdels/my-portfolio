@@ -64,7 +64,7 @@ jobs:
       # report is advisory (it never fails the build) so findings stay visible
       # in the Security tab even when nothing is blocking.
       - name: Scan image for vulnerabilities (report)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.image.outputs.name }}:${{ github.sha }}
           scan-type: image
@@ -84,7 +84,7 @@ jobs:
       # Gate the pipeline: fail before publish if the image ships a fixable
       # CRITICAL or HIGH CVE. The DB is already cached from the step above.
       - name: Fail on fixable critical/high CVEs
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         env:
           TRIVY_SKIP_DB_UPDATE: "true"
           TRIVY_SKIP_JAVA_DB_UPDATE: "true"

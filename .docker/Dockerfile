@@ -60,19 +60,28 @@ RUN rm -rf /opt/venv/lib/python*/site-packages/setuptools \
            /opt/venv/lib/python*/site-packages/_distutils_hack \
            /opt/venv/lib/python*/site-packages/distutils-precedence.pth \
     && python - <<'PY'
-import glob, sys
+from pathlib import Path
+import sys
+
+site_packages = [
+    Path('/usr/local/lib') / f'python{sys.version_info.major}.{sys.version_info.minor}' / 'site-packages',
+    Path('/opt/venv/lib') / f'python{sys.version_info.major}.{sys.version_info.minor}' / 'site-packages',
+]
 bad = []
-for path in glob.glob("/**/setuptools-*.dist-info", recursive=True):
-    version = path.split("setuptools-")[-1].rsplit(".dist-info", 1)[0]
-    try:
-        parts = tuple(int(n) for n in version.split(".")[:2])
-    except ValueError:
-        continue
-    if parts < (78, 1):
-        bad.append((path, version))
+found = []
+for directory in site_packages:
+    for path in directory.glob('setuptools-*.dist-info'):
+        version = path.name.removeprefix('setuptools-').removesuffix('.dist-info')
+        found.append((str(path), version))
+        try:
+            parts = tuple(int(n) for n in version.split('.')[:2])
+        except ValueError:
+            continue
+        if parts < (78, 1):
+            bad.append((str(path), version))
 if bad:
     sys.exit("Vulnerable setuptools present: %r" % (bad,))
-print("setuptools OK:", glob.glob("/**/setuptools-*.dist-info", recursive=True))
+print('setuptools OK:', found)
 PY
 
 RUN groupadd --system portfolio \

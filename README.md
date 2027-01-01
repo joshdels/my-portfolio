@@ -7,7 +7,7 @@ Joshua De Leon's GIS career and project portfolio, built with Django and Wagtail
 The focus is careful, reviewable GIS production: cartography, spatial-data preparation, basic documented analysis, GIS/CAD support, QA, and clear handover. Portfolio projects may demonstrate WebGIS and automation, but public copy must not imply seniority, independent Australian professional judgment, or unsupported production outcomes.
 
 | Junior capability | Evidence expected |
-| --- | --- | --- |
+| --- | --- |
 | Map production | Readable layouts, source and projection notes, and review-ready files |
 | Spatial-data preparation | Organized layers, basic attribute/geometry checks, counts, and change notes |
 | Basic spatial analysis | Reproducible buffer, overlay, and area workflows with stated assumptions |
@@ -70,10 +70,33 @@ The pipeline is located in:
     └── ci.yml
 ```
 
+## Project structure
+
+```text
+my-portfolio/
+├── apps/
+│   ├── porfolio/            # main Wagtail app: models, contact, SEO, templates, static
+│   └── services/            # model-free /services/ coming-soon app
+├── config/
+│   ├── settings/            # base, local, test, build, prod
+│   ├── urls.py              # routing (named/crawl routes before the Wagtail catch-all)
+│   └── middleware.py        # short cache for anonymous public pages
+├── docs/                    # architecture, installation, SEO, frontend
+├── .docker/                 # Dockerfile, compose, deploy script
+├── .github/workflows/       # CI/CD (ci.yml)
+├── Makefile                 # run, lint, test, check, verify, hooks
+└── manage.py
+```
+
+Most folders carry an `AGENTS.md` with scope-specific guidance for contributors
+and coding agents. The repository-root `AGENTS.md` holds the positioning and
+working boundaries; the nested files add detail for that folder.
+
 ## Documentation
 
 * [Installation](docs/installation.md)
 * [Architecture](docs/architecture.md)
+* [Frontend](docs/frontend.md)
 * [SEO and publishing](docs/seo.md)
 
 ## Development
@@ -111,3 +134,18 @@ make install-hooks
 
 The hook blocks a push unless the Django system checks and complete test suite
 pass. Run the same verification manually with `make verify`.
+
+### Command reference
+
+| Command | What it does |
+| --- | --- |
+| `make run` | Start the development server |
+| `make test` | Run the `porfolio` and `services` test suites (test settings) |
+| `make check` | Django system checks (test settings) |
+| `make verify` | `check` + `test`; the same gate the pre-push hook runs |
+| `make install-hooks` | Enable the version-controlled pre-push hook |
+| `uv run djlint apps/porfolio/templates apps/services/templates --lint` | Read-only template lint |
+
+Mutating commands — avoid while the no-migrations restriction is in force:
+`make lint` reformats templates, and `make migrate` generates and applies
+migrations. The default Docker startup path also applies migrations.

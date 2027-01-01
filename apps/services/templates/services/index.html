@@ -5,28 +5,84 @@
 {% endblock %}
 {% block content %}
     <section class="container services-page" aria-labelledby="services-heading">
-        <header class="services-intro">
+        <header class="services-intro" data-reveal>
             <h1 id="services-heading">How I approach GIS work.</h1>
-            <p>I start by understanding the source data and the output people actually need. From there, I keep the workflow organized, check the important details, and document enough for someone else to continue the work.</p>
+            <p class="services-lead">I start by understanding the source data and the output people actually need. From there I keep the workflow organized, check the important details, and document enough for someone else to continue the work.</p>
         </header>
-        <div class="services-grid">
-            <article>
-                <h2>Spatial-data preparation</h2>
-                <p>Organize layers and attributes, confirm coordinate systems and units, review data quality, preserve source files, and leave a useful change note.</p>
-            </article>
-            <article>
-                <h2>GIS analysis</h2>
-                <p>Use selections, buffers, overlays, and area summaries to answer a clear spatial question, then explain the method and assumptions behind the result.</p>
-            </article>
-            <article>
-                <h2>Map production &amp; GIS/CAD support</h2>
-                <p>Prepare report figures, map updates, browser-map demonstrations, and GIS/CAD outputs with readable presentation and useful source notes.</p>
-            </article>
-        </div>
-        <section class="services-handover" aria-labelledby="handover-heading">
-            <h2 id="handover-heading">Easy to follow, easy to continue.</h2>
-            <p>I value clear communication and practical handover. I explain what I received, what I changed, what I checked, and any questions that remain.</p>
-            <a class="btn btn-primary" href="{% url 'contact' %}">Let's Talk</a>
+
+        <ol class="services-list" data-reveal-grid>
+            <li class="service-row">
+                <div class="service-rail">
+                    <span class="service-num" aria-hidden="true">01</span>
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="7.5" ry="3" />
+                            <path d="M4.5 5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5" />
+                            <path d="M4.5 11v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="service-body">
+                    <h2>Spatial-data preparation</h2>
+                    <p>Organize layers and attributes, confirm coordinate systems and units, review data quality, preserve source files, and leave a useful change note.</p>
+                </div>
+            </li>
+            <li class="service-row">
+                <div class="service-rail">
+                    <span class="service-num" aria-hidden="true">02</span>
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="12" r="5.5" />
+                            <circle cx="15" cy="12" r="5.5" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="service-body">
+                    <h2>GIS analysis</h2>
+                    <p>Use selections, buffers, overlays, and area summaries to answer a clear spatial question, then explain the method and assumptions behind the result.</p>
+                </div>
+            </li>
+            <li class="service-row">
+                <div class="service-rail">
+                    <span class="service-num" aria-hidden="true">03</span>
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 3.5 3 6v14.5l6-2.5 6 2.5 6-2.5V3.5L15 6 9 3.5Z" />
+                            <path d="M9 3.5V18M15 6v14.5" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="service-body">
+                    <h2>Map production &amp; GIS/CAD support</h2>
+                    <p>Prepare report figures, map updates, browser-map demonstrations, and GIS/CAD outputs with readable presentation and useful source notes.</p>
+                </div>
+            </li>
+        </ol>
+
+        <section class="services-handover" aria-labelledby="handover-heading" data-reveal>
+            <div class="services-handover-lead">
+                <h2 id="handover-heading">Easy to follow,<br>easy to continue.</h2>
+                <p>I value clear communication and practical handover. Every task comes back with the finished files and a short note, so your reviewer can pick it up without guessing.</p>
+                <a class="btn btn-primary" href="{% url 'contact' %}">Let's talk</a>
+            </div>
+            <ul class="handover-list">
+                <li>
+                    <span class="handover-label">Finished files</span>
+                    <span class="handover-text">The output, named and organized, ready to open.</span>
+                </li>
+                <li>
+                    <span class="handover-label">A change note</span>
+                    <span class="handover-text">What I changed and the steps I followed.</span>
+                </li>
+                <li>
+                    <span class="handover-label">Quality checks</span>
+                    <span class="handover-text">The checks I ran before handing it over.</span>
+                </li>
+                <li>
+                    <span class="handover-label">Open questions</span>
+                    <span class="handover-text">Assumptions and anything worth a second look.</span>
+                </li>
+            </ul>
         </section>
     </section>
 {% endblock %}

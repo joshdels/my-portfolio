@@ -53,11 +53,18 @@ jobs:
           file: .docker/Dockerfile
           load: true
           push: false
+          pull: true
           tags: ${{ steps.image.outputs.name }}:${{ github.sha }}
           build-args: |
             VCS_REF=${{ github.sha }}
           cache-from: type=gha,scope=portfolio-production
           cache-to: type=gha,mode=max,scope=portfolio-production
+
+      - name: Verify locked Python packages in production image
+        run: |
+          docker run --rm --entrypoint python \
+            ${{ steps.image.outputs.name }}:${{ github.sha }} \
+            .docker/verify_python_packages.py
 
       # Scan the exact image we will ship for OS and Python-package CVEs, in
       # GitHub, before it is ever pushed or pulled by the server. The SARIF
@@ -75,8 +82,8 @@ jobs:
           exit-code: "0"
 
       - name: Upload Trivy report to the Security tab
-        uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        if: ${{ !cancelled() && hashFiles('trivy-results.sarif') != '' }}
         with:
           sarif_file: trivy-results.sarif
           category: trivy-image

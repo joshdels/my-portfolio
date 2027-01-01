@@ -1,12 +1,17 @@
 .footer {
   background-color: var(--color-green-deep);
   color: var(--color-text-light);
-  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem) 3rem;
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter-min) 3rem;
 }
 
+/* Hold the footer's columns and bottom bar to the shared measure and centre
+   them, so the footer lines up with the nav and page content while the deep
+   background still runs full-bleed. */
 .footer .content,
 .footer .bottom {
   width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
 .footer .content {
@@ -80,7 +85,7 @@
 
 @media (max-width: 768px) {
   .footer {
-    padding: 4rem 1.5rem 2rem;
+    padding: 4rem var(--gutter-min) 2rem;
   }
 
   .footer .content {

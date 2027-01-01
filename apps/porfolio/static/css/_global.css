@@ -15,6 +15,14 @@
   --font-heading: "Lora", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "Courier New", monospace;
+  /* Shared reading measure. Content sits in one bounded, centred column on
+     wide screens while section backgrounds stay full-bleed. The services page
+     and the home sections share this token so every page lines up. */
+  --measure: 82rem;
+  /* Shared minimum side gutter. Every surface — navbar, footer, and each
+     page — falls back to this below the measure, so the content left/right
+     edges stay aligned at every width, phones included. */
+  --gutter-min: clamp(1.5rem, 5vw, 4rem);
 }
 
 html,

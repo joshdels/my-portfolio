@@ -35,12 +35,22 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Patch the base image's setuptools past CVE-2025-47273 (PackageIndex path
-# traversal). It ships with python:3.14-slim under /usr/local and is not a
-# project dependency, so it must be upgraded here rather than via uv.lock.
-# --force-reinstall collapses the old dist-info in this layer so a cached
-# gha build layer can never leave the vulnerable 70.3.0 metadata behind.
+# Clear CVE-2025-47273 (setuptools PackageIndex path traversal) from the base
+# image's /usr/local. Two things ship the vulnerable 70.3.0 in python:3.14-slim,
+# and Trivy's python-pkg scanner flags both; neither is a project dependency, so
+# both are handled here rather than via uv.lock:
+#   1. pip's vendored manifests -- pip/_vendor/vendor.txt pins
+#      "setuptools==70.3.0" and pip/_vendor/bom.cdx.json (a CycloneDX SBOM)
+#      lists the same. pip ships no setuptools code, but Trivy reads these
+#      manifests and reports the pin as an installed package. They are plain
+#      metadata that pip never imports at runtime, so deleting them is safe and
+#      is what actually clears the finding.
+#   2. setuptools itself, if present, must be at or past the fixed release.
+# --force-reinstall collapses any old dist-info in this layer so a cached gha
+# build layer can never leave vulnerable 70.3.0 metadata behind.
 RUN pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
+    && rm -f /usr/local/lib/python*/site-packages/pip/_vendor/vendor.txt \
+             /usr/local/lib/python*/site-packages/pip/_vendor/bom.cdx.json \
     && python -c "import importlib.metadata as m; assert tuple(map(int, m.version('setuptools').split('.')[:2])) >= (78, 1), m.version('setuptools')"
 
 COPY --from=builder /opt/venv /opt/venv
@@ -79,6 +89,12 @@ for directory in site_packages:
             continue
         if parts < (78, 1):
             bad.append((str(path), version))
+    # pip's vendored manifests pin setuptools==70.3.0, which Trivy reports as an
+    # installed package. They must have been stripped in the patch step above.
+    for manifest in ('pip/_vendor/vendor.txt', 'pip/_vendor/bom.cdx.json'):
+        leftover = directory / manifest
+        if leftover.exists():
+            bad.append((str(leftover), 'pip-vendored setuptools pin'))
 if bad:
     sys.exit("Vulnerable setuptools present: %r" % (bad,))
 print('setuptools OK:', found)

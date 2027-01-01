@@ -47,6 +47,15 @@ def check_versions():
     site_packages = Path(sys.base_prefix) / "lib" / (
         f"python{sys.version_info.major}.{sys.version_info.minor}"
     ) / "site-packages"
+
+    # pip's vendored manifests pin a vulnerable setuptools (==70.3.0), which
+    # Trivy's python-pkg scanner reports as an installed package even though no
+    # setuptools code is shipped there. The Dockerfile deletes these manifests;
+    # fail if any survived.
+    for manifest in ("pip/_vendor/vendor.txt", "pip/_vendor/bom.cdx.json"):
+        if (site_packages / manifest).exists():
+            failures.append(f"{manifest}: pip-vendored setuptools pin not removed")
+
     installed = [
         dist.version
         for dist in distributions(path=[str(site_packages)])

@@ -53,11 +53,18 @@ jobs:
           file: .docker/Dockerfile
           load: true
           push: false
+          pull: true
           tags: ${{ steps.image.outputs.name }}:${{ github.sha }}
           build-args: |
             VCS_REF=${{ github.sha }}
           cache-from: type=gha,scope=portfolio-production
           cache-to: type=gha,mode=max,scope=portfolio-production
+
+      - name: Verify patched Python packages in production image
+        run: |
+          docker run --rm --entrypoint python \
+            ${{ steps.image.outputs.name }}:${{ github.sha }} \
+            -c 'from importlib.metadata import version; from packaging.version import Version; minimums = {"certifi": "2026.10.18", "djangorestframework": "3.18.2", "Pillow": "13.0.0", "soupsieve": "4.0.0", "setuptools": "78.1.1"}; failures = [f"{name}={version(name)} (needs >= {minimum})" for name, minimum in minimums.items() if Version(version(name)) < Version(minimum)]; print("\n".join(failures) if failures else "Patched Python package versions verified"); assert not failures'
 
       # Scan the exact image we will ship for OS and Python-package CVEs, in
       # GitHub, before it is ever pushed or pulled by the server. The SARIF
